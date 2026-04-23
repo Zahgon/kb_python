@@ -29,15 +29,7 @@ def validate_bus(path: str):
         ValidateError: If the file failed verification
         subprocess.CalledProcessError: If the bustools command failed
     """
-    command = [get_bustools_binary_path(), 'inspect', path]
-    p, stdout, stderr = run_executable(command, quiet=True)
-    match = BUSTOOLS_INSPECT_PARSER.match(stdout)
-    if not match:
-        raise ValidateError(
-            f'bustools inspect output could not be parsed for {path}'
-        )
-    if int(match.groupdict().get('count', 0)) == 0:
-        raise ValidateError(f'{path} has no BUS records')
+    pass
 
 
 def validate_mtx(path: str):
@@ -51,10 +43,7 @@ def validate_mtx(path: str):
     Raises:
         ValidateError: If the file failed verification
     """
-    try:
-        scipy.io.mminfo(path)
-    except ValueError:
-        raise ValidateError(f'{path} is not a valid matrix market file')
+    pass
 
 
 VALIDATORS = {
@@ -107,21 +96,6 @@ def validate_files(pre: bool = True, post: bool = True) -> Callable:
     def wrapper(func):
 
         @functools.wraps(func)
-        def inner(*args, **kwargs):
-            if not is_dry() and pre:
-                for arg in list(args) + list(kwargs.values()):
-                    if isinstance(arg, str) and os.path.exists(arg):
-                        validate(arg)
-
-            results = func(*args, **kwargs)
-
-            # Assume results are in the form
-            if not is_dry() and post:
-                for path in results.values():
-                    validate(path)
-
-            return results
-
-        return inner
+        pass
 
     return wrapper

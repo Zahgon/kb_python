@@ -36,35 +36,7 @@ def dict_to_table(
     Returns:
         Figure
     """
-    keys = []
-    values = []
-    for key, value in d.items():
-        if isinstance(value, list):
-            keys.append(key)
-            values.append(value[0])
-            for val in value[1:]:
-                keys.append('')
-                values.append(val)
-        else:
-            keys.append(key)
-            values.append(value)
-
-    table = go.Table(
-        columnwidth=column_ratio,
-        header={'values': ['key', 'value']},
-        cells={
-            'values': [keys, values],
-            'align': column_align
-        }
-    )
-    figure = go.Figure(data=table)
-    figure.update_layout(
-        margin=MARGIN,
-        xaxis_automargin=True,
-        yaxis_automargin=True,
-        autosize=True
-    )
-    return figure
+    pass
 
 
 def knee_plot(n_counts: List[int]) -> go.Figure:
@@ -76,20 +48,7 @@ def knee_plot(n_counts: List[int]) -> go.Figure:
     Returns:
         Figure
     """
-    knee = np.sort(n_counts)[::-1]
-    scatter = go.Scattergl(x=knee, y=np.arange(len(knee)), mode='lines')
-    figure = go.Figure(data=scatter)
-    figure.update_layout(
-        margin=MARGIN,
-        xaxis_title='UMI counts',
-        yaxis_title='Number of barcodes',
-        xaxis_type='log',
-        yaxis_type='log',
-        xaxis_automargin=True,
-        yaxis_automargin=True,
-        autosize=True
-    )
-    return figure
+    pass
 
 
 def genes_detected_plot(n_counts: List[int], n_genes: List[int]) -> go.Figure:
@@ -102,19 +61,7 @@ def genes_detected_plot(n_counts: List[int], n_genes: List[int]) -> go.Figure:
     Returns:
         Figure
     """
-    scatter = go.Scattergl(x=n_counts, y=n_genes, mode='markers')
-    figure = go.Figure(data=scatter)
-    figure.update_layout(
-        margin=MARGIN,
-        xaxis_title='UMI counts',
-        yaxis_title='Genes detected',
-        xaxis_type='log',
-        yaxis_type='log',
-        xaxis_automargin=True,
-        yaxis_automargin=True,
-        autosize=True
-    )
-    return figure
+    pass
 
 
 def elbow_plot(pca_variance_ratio: List[float]) -> go.Figure:
@@ -126,22 +73,7 @@ def elbow_plot(pca_variance_ratio: List[float]) -> go.Figure:
     Returns:
         Figure
     """
-    scatter = go.Scattergl(
-        x=np.arange(1,
-                    len(pca_variance_ratio) + 1),
-        y=pca_variance_ratio,
-        mode='markers'
-    )
-    figure = go.Figure(data=scatter)
-    figure.update_layout(
-        margin=MARGIN,
-        xaxis_title='PC',
-        yaxis_title='Explained variance ratio',
-        xaxis_automargin=True,
-        yaxis_automargin=True,
-        autosize=True
-    )
-    return figure
+    pass
 
 
 def pca_plot(pc: np.ndarray) -> go.Figure:
@@ -153,17 +85,7 @@ def pca_plot(pc: np.ndarray) -> go.Figure:
     Returns:
         Figure
     """
-    scatter = go.Scattergl(x=pc[:, 0], y=pc[:, 1], mode='markers')
-    figure = go.Figure(data=scatter)
-    figure.update_layout(
-        margin=MARGIN,
-        xaxis_title='PC 1',
-        yaxis_title='PC 2',
-        xaxis_automargin=True,
-        yaxis_automargin=True,
-        autosize=True
-    )
-    return figure
+    pass
 
 
 def write_report(

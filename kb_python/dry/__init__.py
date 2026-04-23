@@ -20,13 +20,7 @@ def dryable(dry_func: Callable) -> Callable:
     def wrapper(func):
 
         @functools.wraps(func)
-        def inner(*args, **kwargs):
-            if not is_dry():
-                return func(*args, **kwargs)
-            else:
-                return dry_func(*args, **kwargs)
-
-        return inner
+        pass
 
     return wrapper
 

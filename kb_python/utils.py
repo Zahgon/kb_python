@@ -146,10 +146,7 @@ def run_executable(
 
     # Helper function to read from a pipe and put the output to a queue.
     def reader(pipe, qu, stop_event, name):
-        while not stop_event.is_set():
-            for _line in pipe:
-                line = _line.strip()
-                qu.put((name, line))
+        pass
 
     # Wait if desired.
     if wait:
@@ -250,20 +247,7 @@ def parse_technologies(lines: List[str]) -> Set[str]:
     Returns:
         Set of technologies
     """
-    parsing = False
-    technologies = set()
-    for line in lines:
-        if line.startswith('-'):
-            parsing = True
-            continue
-
-        if parsing:
-            if line.isspace():
-                break
-            match = TECHNOLOGY_PARSER.match(line)
-            if match:
-                technologies.add(match['name'])
-    return technologies
+    pass
 
 
 def get_supported_technologies() -> Set[str]:
@@ -272,13 +256,7 @@ def get_supported_technologies() -> Set[str]:
     Returns:
         Set of technologies
     """
-    p, stdout, stderr = run_executable([
-        get_kallisto_binary_path(), 'bus', '--list'
-    ],
-                                       quiet=True,
-                                       returncode=1,
-                                       record=False)
-    return parse_technologies(stdout)
+    pass
 
 
 def whitelist_provided(technology: str) -> bool:
@@ -917,10 +895,6 @@ def restore_cwd(func: Callable) -> Callable:
 
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
-        old_cwd = os.path.abspath(os.getcwd())
-        try:
-            return func(*args, **kwargs)
-        finally:
-            os.chdir(old_cwd)
+        pass
 
     return wrapper
